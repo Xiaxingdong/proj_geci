@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <title>沉默是金｜粤语歌词学习</title>
+  <style>
+    body {
+      background-color: #fafafa;
+      font-family: "PingFang SC", "Microsoft JhengHei", sans-serif;
+      color: #222;
+      padding: 40px;
+      line-height: 2.2em;
+    }
+
+    h1 {
+      text-align: center;
+      color: #d43f3a;
+      margin-bottom: 20px;
+    }
+
+    .lyric-line {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .word {
+      display: inline-block;
+      margin: 0 5px;
+      cursor: pointer;
+      text-align: center;
+      transition: transform 0.2s, color 0.2s;
+    }
+
+    .word:hover {
+      transform: scale(1.2);
+      color: #d43f3a;
+    }
+
+    .word small {
+      display: block;
+      font-size: 10px;
+      color: #999;
+    }
+
+    .word.active {
+      color: #d43f3a;
+      font-weight: bold;
+    }
+
+    .line-audio {
+      margin-left: 10px;
+      cursor: pointer;
+      font-size: 18px;
+      color: #555;
+      transition: color 0.2s;
+    }
+
+    .line-audio:hover {
+      color: #d43f3a;
+    }
+  </style>
+</head>
+<body>
+<h1>沉默是金｜粤语歌词学习</h1>
+
+<div class="lyric-line">
+  <span class="word" data-audio="audio/沉.mp3">沉<small>[cam4]</small></span>
+  <span class="word" data-audio="audio/默.mp3">默<small>[mak6]</small></span>
+  <span class="word" data-audio="audio/是.mp3">是<small>[si6]</small></span>
+  <span class="word" data-audio="audio/金.mp3">金<small>[gam1]</small></span>
+  <span class="line-audio" data-audio="audio/沉默是金_整句.mp3">🔊</span>
+</div>
+
+<div class="lyric-line">
+  <span class="word" data-audio="audio/笑.mp3">笑<small>[siu3]</small></span>
+  <span class="word" data-audio="audio/声.mp3">声<small>[seng1]</small></span>
+  <span class="word" data-audio="audio/中.mp3">中<small>[zung1]</small></span>
+  <span class="word" data-audio="audio/不.mp3">不<small>[bat1]</small></span>
+  <span class="word" data-audio="audio/须.mp3">须<small>[seoi1]</small></span>
+  <span class="word" data-audio="audio/再.mp3">再<small>[zoi3]</small></span>
+  <span class="word" data-audio="audio/多.mp3">多<small>[do1]</small></span>
+  <span class="word" data-audio="audio/讲.mp3">讲<small>[gong2]</small></span>
+  <span class="line-audio" data-audio="audio/笑声中不须再多讲_整句.mp3">🔊</span>
+</div>
+
+<audio id="player"></audio>
+
+<script>
+  const player = document.getElementById("player");
+
+  // 点击单个字播放
+  document.querySelectorAll(".word").forEach(word => {
+    word.addEventListener("click", () => {
+      document.querySelectorAll(".word").forEach(w => w.classList.remove("active"));
+      word.classList.add("active");
+      player.src = word.dataset.audio;
+      player.play();
+    });
+  });
+
+  // 播放整句
+  document.querySelectorAll(".line-audio").forEach(icon => {
+    icon.addEventListener("click", () => {
+      document.querySelectorAll(".word").forEach(w => w.classList.remove("active"));
+      player.src = icon.dataset.audio;
+      player.play();
+    });
+  });
+
+  // 播放结束自动取消高亮
+  player.addEventListener("ended", () => {
+    document.querySelectorAll(".word").forEach(w => w.classList.remove("active"));
+  });
+</script>
+</body>
+</html>
